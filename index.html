@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abrar Shahriar — AI Engineer & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --c:#00f5ff;
+  --y:#ffd700;
+  --g:#00ff88;
+  --o:#ff7b00;
+  --dk:#060c18;
+  --panel:rgba(4,12,28,0.97);
+  --bd:rgba(0,245,255,0.17);
+  --bdh:rgba(0,245,255,0.55);
+  --tx:#ffffff;
+  --tb:#e8f4ff;
+  --td:#9ab8d0;
+}
+
+body{
+  background:var(--dk);
+  color:var(--tx);
+  font-family:'Inter',sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 65% at 12% 30%, rgba(0,40,90,0.8) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 75% at 88% 75%, rgba(0,18,50,0.7) 0%, transparent 65%),
+    #060c18;
+}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,0.04) 1px,transparent 1px);
+  background-size:54px 54px;
+  animation:gd 20s linear infinite;
+}
+@keyframes gd{to{background-position:0 54px;}}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);}
+.o1{width:550px;height:550px;top:-120px;left:-120px;background:radial-gradient(circle,rgba(0,245,255,0.065),transparent 70%);animation:ob 11s ease-in-out infinite alternate;}
+.o2{width:480px;height:480px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(255,215,0,0.055),transparent 70%);animation:ob 14s ease-in-out infinite alternate-reverse;}
+.o3{width:320px;height:320px;top:42%;left:58%;background:radial-gradient(circle,rgba(0,255,136,0.04),transparent 70%);animation:ob 9s ease-in-out infinite alternate;animation-delay:-6s;}
+@keyframes ob{to{transform:translate(35px,45px) scale(1.1);}}
+.scanlines{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:200;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(18px,5vw,80px);
+  background:rgba(6,12,24,0.9);
+  border-bottom:1px solid var(--bd);
+  backdrop-filter:blur(20px);
+}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(14px,1.8vw,19px);letter-spacing:4px;color:var(--c);text-shadow:0 0 24px rgba(0,245,255,0.6);}
+.logo em{color:var(--y);font-style:normal;}
+.nl{display:flex;gap:clamp(6px,1.5vw,24px);align-items:center;}
+.nl a{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--td);text-decoration:none;text-transform:uppercase;padding:5px 10px;border:1px solid transparent;border-radius:3px;transition:.25s;}
+.nl a:hover{color:#fff;border-color:var(--bdh);background:rgba(0,245,255,0.07);text-shadow:0 0 12px rgba(0,245,255,0.4);}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px;}
+.hb span{display:block;width:22px;height:2px;background:var(--c);border-radius:2px;transition:.3s;}
+
+/* ── LAYOUT ── */
+main{position:relative;z-index:10;width:100%;overflow:hidden;}
+section{
+  padding:100px clamp(18px,7vw,120px) 80px;
+  width:100%;
+}
+
+.ey{font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:5px;color:var(--c);margin-bottom:10px;}
+.st{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(28px,4.5vw,54px);letter-spacing:2px;color:#fff;text-transform:uppercase;margin-bottom:12px;line-height:1.05;}
+.st span{color:var(--c);}
+.dv{width:60px;height:3px;margin-bottom:50px;background:linear-gradient(90deg,var(--c),var(--y),transparent);border-radius:2px;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:80px;
+}
+.hero-wrap{
+  max-width:860px;
+  width:100%;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Share Tech Mono',monospace;font-size:13px;
+  color:var(--g);letter-spacing:3px;
+  padding:8px 18px;margin-bottom:26px;
+  border:1px solid rgba(0,255,136,0.32);
+  background:rgba(0,255,136,0.06);border-radius:4px;
+}
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  flex-shrink:0;
+  background:var(--g);box-shadow:0 0 10px var(--g);
+  animation:pu 2s infinite;
+}
+@keyframes pu{0%,100%{box-shadow:0 0 6px var(--g);}50%{box-shadow:0 0 22px var(--g),0 0 44px rgba(0,255,136,0.22);}}
+h1{
+  font-family:'Orbitron',monospace;font-weight:900;
+  font-size:clamp(38px,7.5vw,88px);
+  line-height:0.95;letter-spacing:-1px;
+  color:#fff;margin-bottom:20px;
+  word-break:break-word;
+}
+h1 .hl{
+  color:var(--c);
+  text-shadow:0 0 45px rgba(0,245,255,0.4),0 0 90px rgba(0,245,255,0.15);
+  display:block;
+}
+.role{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(11px,1.4vw,16px);
+  color:var(--y);letter-spacing:3px;
+  margin-bottom:24px;
+  text-shadow:0 0 18px rgba(255,215,0,0.3);
+  line-height:1.6;
+}
+.desc{
+  font-size:clamp(16px,1.7vw,20px);
+  color:var(--tb);max-width:660px;
+  line-height:1.8;margin-bottom:40px;font-weight:300;
+}
+.desc strong{color:#fff;font-weight:600;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:50px;}
+.btn{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  padding:14px 32px;text-decoration:none;
+  border-radius:4px;cursor:pointer;
+  display:inline-block;transition:.28s;border:2px solid;
+  white-space:nowrap;
+}
+.bp{
+  background:var(--c);color:#060c18;
+  border-color:var(--c);font-weight:700;
+  box-shadow:0 0 26px rgba(0,245,255,0.28),0 8px 24px rgba(0,0,0,0.4);
+}
+.bp:hover{
+  background:transparent;color:var(--c);
+  box-shadow:0 0 50px rgba(0,245,255,0.42);
+  transform:translateY(-3px);
+}
+.bg2{
+  background:transparent;color:#fff;
+  border-color:rgba(255,255,255,0.2);
+}
+.bg2:hover{
+  border-color:var(--y);color:var(--y);
+  box-shadow:0 0 28px rgba(255,215,0,0.2);
+  transform:translateY(-3px);
+}
+.stats{display:flex;gap:clamp(18px,3.5vw,52px);flex-wrap:wrap;}
+.sn{
+  font-family:'Orbitron',monospace;font-weight:900;
+  font-size:clamp(26px,3.5vw,44px);
+  color:var(--c);text-shadow:0 0 24px rgba(0,245,255,0.3);line-height:1;
+}
+.sl{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  letter-spacing:2px;color:var(--td);margin-top:4px;
+}
+.term{
+  font-family:'Share Tech Mono',monospace;font-size:14px;
+  color:var(--g);margin-top:34px;min-height:20px;
+}
+.term::before{content:'> ';color:var(--c);}
+.cur{
+  display:inline-block;width:9px;height:15px;
+  background:var(--c);vertical-align:middle;
+  margin-left:2px;animation:bl 1s step-end infinite;
+}
+@keyframes bl{50%{opacity:0;}}
+
+/* ── PANELS ── */
+.panel{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:clamp(24px,3.5vw,40px);position:relative;overflow:hidden;backdrop-filter:blur(14px);}
+.panel::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--c),var(--y),transparent);}
+.plbl{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:4px;color:var(--c);margin-bottom:20px;}
+.abt{font-size:clamp(16px,1.7vw,19px);color:#e0eeff;line-height:1.85;font-weight:300;}
+.abt strong{color:#fff;font-weight:600;}
+.bdg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.bdg{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:1px;padding:7px 14px;border:1px solid rgba(0,245,255,0.25);color:var(--c);background:rgba(0,245,255,0.06);border-radius:4px;}
+
+/* ── ABOUT GRID ── */
+#about{background:linear-gradient(180deg,transparent,rgba(0,8,22,0.45),transparent);}
+.ag{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,54px);align-items:start;}
+
+/* ── SKILLS ── */
+.sr{margin-bottom:20px;}
+.sh{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:13px;color:#fff;letter-spacing:1px;margin-bottom:8px;}
+.sh span{color:var(--y);}
+.sk{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.sf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c),var(--y));box-shadow:0 0 12px rgba(0,245,255,0.35);width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+
+/* ── RESEARCH ── */
+#research{background:linear-gradient(180deg,transparent,rgba(0,10,28,0.55),transparent);}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(18px,2.8vw,28px);}
+.rc{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden;backdrop-filter:blur(14px);transition:.3s;}
+.rc:hover{border-color:var(--bdh);transform:translateY(-4px);box-shadow:0 20px 56px rgba(0,0,0,.42),0 0 36px rgba(0,245,255,.06);}
+.rc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--c),var(--y),transparent);}
+.ri{font-size:36px;margin-bottom:12px;}
+.rt{font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(14px,1.55vw,17px);color:#fff;letter-spacing:2px;margin-bottom:8px;}
+.rb{display:inline-block;margin-bottom:12px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;padding:3px 12px;border:1px solid rgba(0,245,255,.38);color:var(--c);background:rgba(0,245,255,.07);border-radius:3px;}
+.rby{border-color:rgba(255,215,0,.38)!important;color:var(--y)!important;background:rgba(255,215,0,.07)!important;}
+.rp{font-size:clamp(15px,1.55vw,17px);color:#e0eeff;line-height:1.8;font-weight:300;margin-bottom:16px;}
+.rp strong{color:#fff;font-weight:600;}
+.rtg{display:flex;flex-wrap:wrap;gap:7px;}
+
+/* ── EXPERIENCE ── */
+#experience{padding-bottom:80px;}
+.tl{position:relative;padding-left:clamp(22px,4vw,50px);}
+.tl::before{content:'';position:absolute;left:0;top:8px;width:2px;height:calc(100% - 8px);background:linear-gradient(180deg,var(--c),rgba(0,245,255,0.06));}
+.ec{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:clamp(20px,3vw,36px);margin-bottom:clamp(18px,2.8vw,28px);position:relative;overflow:hidden;backdrop-filter:blur(14px);transition:.3s;}
+.ec:hover{border-color:var(--bdh);transform:translateX(4px);box-shadow:0 0 44px rgba(0,245,255,.06);}
+.ec::before{content:'';position:absolute;left:clamp(-22px,-4vw,-26px);top:22px;width:13px;height:13px;border-radius:50%;background:var(--c);border:2px solid var(--dk);box-shadow:0 0 18px var(--c),0 0 36px rgba(0,245,255,0.25);}
+.ec::after{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--c),var(--y));border-radius:5px 0 0 5px;opacity:.5;}
+.et{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;}
+.er{font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(14px,1.9vw,20px);color:#fff;letter-spacing:2px;}
+.eco{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;padding:4px 14px;border:1px solid rgba(255,215,0,.42);color:var(--y);background:rgba(255,215,0,.07);border-radius:4px;}
+.em{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--c);letter-spacing:2px;margin-bottom:18px;opacity:.85;}
+.em .lc{color:var(--td);margin-left:12px;}
+.bl{list-style:none;padding:0;}
+.bl li{font-size:clamp(15px,1.6vw,18px);color:#e0eeff;line-height:1.8;font-weight:300;padding:4px 0 4px 22px;position:relative;}
+.bl li::before{content:'▸';position:absolute;left:0;top:6px;color:var(--c);font-size:12px;}
+.bl li strong{color:#fff;font-weight:600;}
+.tgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+.tg{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:1px;padding:5px 12px;border-radius:4px;border:1px solid rgba(0,245,255,0.2);color:rgba(0,245,255,.88);background:rgba(0,245,255,.05);}
+.tgy{border-color:rgba(255,215,0,.25);color:var(--y);background:rgba(255,215,0,.05);}
+.tl2{display:inline-block;margin-top:14px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--c);text-decoration:none;letter-spacing:2px;padding-bottom:2px;border-bottom:1px solid rgba(0,245,255,.28);transition:.2s;}
+.tl2:hover{color:var(--y);border-color:var(--y);}
+
+/* ── CARDS ── */
+#projects{background:linear-gradient(180deg,transparent,rgba(0,6,18,.45),transparent);}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(16px,2.5vw,24px);}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:clamp(20px,2.8vw,30px);position:relative;overflow:hidden;backdrop-filter:blur(14px);transition:.3s;}
+.card:hover{border-color:var(--bdh);transform:translateY(-5px);box-shadow:0 22px 60px rgba(0,0,0,.42),0 0 36px rgba(0,245,255,.06);}
+.cbg{position:absolute;top:14px;right:14px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:3px 10px;border:1px solid rgba(255,215,0,.38);color:var(--y);background:rgba(255,215,0,.06);border-radius:3px;}
+.ci{font-size:32px;margin-bottom:12px;}
+.ct{font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(12px,1.4vw,15px);color:#fff;letter-spacing:2px;margin-bottom:8px;line-height:1.3;}
+.cb{font-size:clamp(14px,1.45vw,16px);color:#ddeeff;line-height:1.72;font-weight:300;}
+
+/* ── EDUCATION ── */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2.5vw,24px);margin-bottom:58px;}
+.edc{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:clamp(22px,2.8vw,30px);position:relative;overflow:hidden;backdrop-filter:blur(14px);transition:border-color .3s;}
+.edc:hover{border-color:rgba(255,215,0,.48);}
+.edc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--y),transparent);}
+.edg{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(22px,2.8vw,30px);color:var(--y);margin-bottom:8px;text-shadow:0 0 20px rgba(255,215,0,.25);}
+.eds{font-size:clamp(14px,1.55vw,17px);color:#fff;font-weight:600;margin-bottom:5px;}
+.edf{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--c);letter-spacing:2px;}
+
+/* Stack chips */
+.sw{display:flex;flex-wrap:wrap;gap:9px;}
+.ch{font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:1px;padding:8px 16px;border-radius:5px;border:1px solid rgba(0,245,255,.17);color:#ddeeff;background:rgba(0,245,255,.05);transition:.2s;cursor:default;}
+.ch:hover{border-color:var(--c);background:rgba(0,245,255,.1);color:var(--c);box-shadow:0 0 20px rgba(0,245,255,.09);}
+.chy{border-color:rgba(255,215,0,.18);background:rgba(255,215,0,.05);}
+.chy:hover{border-color:var(--y);background:rgba(255,215,0,.1);color:var(--y);}
+
+/* ── CONTACT ── */
+#contact{background:linear-gradient(180deg,transparent,rgba(0,8,22,.55));}
+.cng{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,42px);}
+.cc{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:20px 24px;margin-bottom:12px;backdrop-filter:blur(14px);transition:.3s;}
+.cc:hover{border-color:var(--bdh);background:rgba(0,245,255,.04);transform:translateX(4px);}
+.cic{font-size:20px;width:44px;text-align:center;flex-shrink:0;}
+.clb{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--c);margin-bottom:4px;}
+.cv{font-size:clamp(14px,1.45vw,17px);color:#fff;}
+.cv a{color:#fff;text-decoration:none;transition:.2s;}
+.cv a:hover{color:var(--c);}
+.ob{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,rgba(0,245,255,.07),rgba(255,215,0,.05));border:1px solid rgba(0,245,255,.26);border-radius:10px;padding:26px 32px;font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(16px,2vw,22px);letter-spacing:4px;color:#fff;}
+.od{width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 16px var(--g);animation:pu 2s infinite;}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:28px 20px;border-top:1px solid var(--bd);font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--td);letter-spacing:3px;position:relative;z-index:10;}
+
+/* ── REVEAL ── */
+.rv{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease;}
+.js-ready .rv{opacity:0;transform:translateY(26px);}
+.js-ready .rv.on{opacity:1;transform:none;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .ag,.cng{grid-template-columns:1fr;}
+  .ob{grid-column:1;}
+  .nl{display:none;flex-direction:column;position:fixed;top:64px;right:0;width:230px;height:calc(100vh - 64px);background:rgba(6,12,24,.97);border-left:1px solid var(--bd);padding:26px 20px;gap:10px;z-index:150;backdrop-filter:blur(20px);}
+  .nl.open{display:flex;}
+  .hb{display:flex;}
+  .tl{padding-left:24px;}
+  .ec::before{left:-20px;}
+}
+@media(max-width:480px){
+  section{padding:80px 16px 60px;}
+  .stats{gap:20px;}
+  .cg,.eg{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-grid"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ABR<em>AR</em>.DEV</div>
+  <button class="hb" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nl" id="nav">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-wrap">
+    <div class="pill"><span class="dot"></span>AVAILABLE FOR OPPORTUNITIES</div>
+    <h1>ABRAR<br/><span class="hl">SHAHRIAR</span></h1>
+    <div class="role">AI ENGINEER &nbsp;/&nbsp; ML RESEARCHER &nbsp;/&nbsp; AGENTIC AI SPECIALIST</div>
+    <p class="desc">
+      <strong>AI Engineer &amp; Researcher</strong> specialising in <strong>LLM development, agentic AI systems, and time series analysis</strong>. MSc in Artificial Intelligence from UWE Bristol — building intelligent pipelines, autonomous agents, and production AI infrastructure across IoT, fintech, and enterprise AI.
+    </p>
+    <div class="btns">
+      <a href="#experience" class="btn bp">VIEW EXPERIENCE</a>
+      <a href="#contact" class="btn bg2">GET IN TOUCH</a>
+    </div>
+    <div class="stats">
+      <div><div class="sn">5+</div><div class="sl">Years Active</div></div>
+      <div><div class="sn">4</div><div class="sl">Companies</div></div>
+      <div><div class="sn">20+</div><div class="sl">AI / Tech Skills</div></div>
+      <div><div class="sn">3</div><div class="sl">Certifications</div></div>
+      <div><div class="sn">2</div><div class="sl">Research Areas</div></div>
+    </div>
+    <div class="term" id="term">SYSTEM READY<span class="cur"></span></div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <div class="rv">
+    <div class="ey">// About Me</div>
+    <div class="st">WHO I <span>AM</span></div>
+    <div class="dv"></div>
+    <div class="ag">
+      <div class="panel">
+        <div class="plbl">// Profile</div>
+        <p class="abt">
+          I'm an <strong>AI Engineer &amp; Researcher</strong> pursuing an MSc in Artificial Intelligence at the University of the West of England, Bristol. My core expertise spans <strong>LLM development, agentic AI systems, time series analysis</strong>, and production-grade AI infrastructure — building systems that think, adapt, and scale autonomously.
+        </p>
+        <br/>
+        <p class="abt">
+          I've architected <strong>agentic AI pipelines</strong> using n8n, Flowise, and Copilot Studio, developed and integrated <strong>large language models</strong> into enterprise applications, and commercialised <strong>data labeling operations</strong> as a revenue-generating service. My active research focuses on <strong>time series forecasting</strong> — applying transformer-based and statistical models to temporal data. I bridge cutting-edge AI research with real-world enterprise deployment.
+        </p>
+        <div class="bdg-row">
+          <span class="bdg">🧠 LLM Development</span>
+          <span class="bdg">📈 Time Series Analysis</span>
+          <span class="bdg">🤖 Agentic AI</span>
+          <span class="bdg">🏷️ Data Labeling / Monetisation</span>
+          <span class="bdg">⚡ AI Automation</span>
+          <span class="bdg">🔬 ML Research</span>
+          <span class="bdg">☁️ Cloud AI</span>
+          <span class="bdg">📡 IoT / Edge AI</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="plbl">// AI Skill Matrix</div>
+        <div class="sr"><div class="sh">LLM Development &amp; Fine-tuning <span>88%</span></div><div class="sk"><div class="sf" data-w="88"></div></div></div>
+        <div class="sr"><div class="sh">Agentic AI · n8n · Flowise <span>87%</span></div><div class="sk"><div class="sf" data-w="87"></div></div></div>
+        <div class="sr"><div class="sh">Time Series Analysis &amp; Forecasting <span>85%</span></div><div class="sk"><div class="sf" data-w="85"></div></div></div>
+        <div class="sr"><div class="sh">Python · Flask · Jupyter <span>90%</span></div><div class="sk"><div class="sf" data-w="90"></div></div></div>
+        <div class="sr"><div class="sh">Data Labeling &amp; Monetisation <span>85%</span></div><div class="sk"><div class="sf" data-w="85"></div></div></div>
+        <div class="sr"><div class="sh">Big Data &amp; ML Pipelines <span>82%</span></div><div class="sk"><div class="sf" data-w="82"></div></div></div>
+        <div class="sr"><div class="sh">Copilot Studio · Claude Code <span>84%</span></div><div class="sk"><div class="sf" data-w="84"></div></div></div>
+        <div class="sr"><div class="sh">Cloud Computing · Docker · CI/CD <span>78%</span></div><div class="sk"><div class="sf" data-w="78"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RESEARCH ═══════════ -->
+<section id="research">
+  <div class="rv">
+    <div class="ey">// Research &amp; Specialisations</div>
+    <div class="st">AI <span>EXPERTISE</span></div>
+    <div class="dv"></div>
+    <div class="rg">
+
+      <div class="rc">
+        <div class="ri">📈</div>
+        <div class="rt">TIME SERIES ANALYSIS</div>
+        <div class="rb">ACTIVE RESEARCH</div>
+        <p class="rp">Currently researching <strong>time series forecasting &amp; analysis</strong> — applying LSTMs, Transformers, and ARIMA variants to sequential data. Focus areas include anomaly detection, trend forecasting, and pattern recognition in industrial and financial time series datasets.</p>
+        <div class="rtg">
+          <span class="tg">LSTM / Transformers</span><span class="tgy tg">ARIMA</span>
+          <span class="tg">Anomaly Detection</span><span class="tgy tg">Temporal Forecasting</span>
+          <span class="tg">Pandas / NumPy</span><span class="tgy tg">Jupyter</span>
+        </div>
+      </div>
+
+      <div class="rc">
+        <div class="ri">🧠</div>
+        <div class="rt">LLM DEVELOPMENT</div>
+        <div class="rb rby">PRODUCTION</div>
+        <p class="rp">Built and deployed <strong>LLM-powered applications</strong> — RAG pipelines, fine-tuning workflows, prompt engineering frameworks, and agentic systems. Experience integrating Claude, GPT, and open-source models into enterprise environments via API orchestration and function calling.</p>
+        <div class="rtg">
+          <span class="tg">RAG Pipelines</span><span class="tgy tg">Fine-Tuning</span>
+          <span class="tg">Prompt Engineering</span><span class="tgy tg">Claude / GPT APIs</span>
+          <span class="tg">Vector DBs</span><span class="tgy tg">LangChain</span>
+        </div>
+      </div>
+
+      <div class="rc">
+        <div class="ri">🏷️</div>
+        <div class="rt">DATA LABELING MONETISATION</div>
+        <div class="rb">COMMERCIAL</div>
+        <p class="rp">Developed and <strong>monetised data labeling operations</strong> — designing annotation workflows, QA systems, and labeling infrastructure that generates revenue. Managed annotator teams, built labeling tooling, and delivered high-quality ML training datasets for model development.</p>
+        <div class="rtg">
+          <span class="tg">Annotation Workflows</span><span class="tgy tg">QA Systems</span>
+          <span class="tg">ML Dataset Design</span><span class="tgy tg">Label Studio</span>
+          <span class="tg">Training Data</span><span class="tgy tg">Data Pipelines</span>
+        </div>
+      </div>
+
+      <div class="rc">
+        <div class="ri">🤖</div>
+        <div class="rt">AGENTIC &amp; HYBRID AI</div>
+        <div class="rb rby">PRODUCTION</div>
+        <p class="rp">Architected <strong>autonomous multi-agent systems</strong> that plan, reason, and execute tasks with minimal human oversight. Expertise in hybrid AI architectures combining neural and symbolic reasoning — deployed via n8n, Flowise, Copilot Studio, and Claude Code for enterprise automation at scale.</p>
+        <div class="rtg">
+          <span class="tg">Multi-Agent Systems</span><span class="tgy tg">Flowise AI</span>
+          <span class="tg">n8n Workflows</span><span class="tgy tg">Copilot Studio</span>
+          <span class="tg">Claude Code</span><span class="tgy tg">Hybrid AI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section id="experience">
+  <div class="rv">
+    <div class="ey">// Work History</div>
+    <div class="st">EXPERIENCE <span>LOG</span></div>
+    <div class="dv"></div>
+    <div class="tl">
+
+      <div class="ec rv">
+        <div class="et"><div class="er">SOFTWARE ENGINEER</div><div class="eco">ALTIOS INC</div></div>
+        <div class="em">DEC 2024 – AUG 2025 <span class="lc">📍 Remote, USA</span></div>
+        <ul class="bl">
+          <li>Built AI-enhanced enterprise solutions using <strong>.NET Core</strong> and Python Flask — Clean Architecture systems powering intelligent business workflows.</li>
+          <li>Designed and automated complex processes with <strong>Microsoft Power Automate</strong> and <strong>n8n</strong> — reducing manual overhead through agentic automation pipelines.</li>
+          <li>Integrated <strong>Microsoft Business Central</strong> with AI-driven data exchange, process automation, and financial intelligence via MySQL and PostgreSQL.</li>
+          <li>Deployed <strong>AI-powered features</strong> via Copilot Studio — embedding intelligent decision-making and NLP capabilities into enterprise workflows.</li>
+          <li>Optimised a mission-critical <strong>AI-assisted invoice processing engine</strong> for accuracy, reliability, and throughput at scale.</li>
+          <li>Managed <strong>Docker</strong>, Nginx, and CI/CD infrastructure on Ubuntu — reliable deployment of AI services to production.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">.NET Core</span><span class="tg">Python Flask</span><span class="tg">Power Automate</span>
+          <span class="tg">n8n</span><span class="tg">Copilot Studio</span>
+          <span class="tgy tg">PostgreSQL</span><span class="tgy tg">MySQL</span>
+          <span class="tg">Docker</span><span class="tg">Nginx</span><span class="tgy tg">Business Central</span>
+        </div>
+      </div>
+
+      <div class="ec rv">
+        <div class="et"><div class="er">SOFTWARE ENGINEER</div><div class="eco">VU MOBILE</div></div>
+        <div class="em">APR 2023 – DEC 2024 <span class="lc">📍 Dhaka, Bangladesh</span></div>
+        <ul class="bl">
+          <li>Architected and deployed <strong>LLM-powered customer service agents</strong> — autonomous chatbots built with Copilot Studio and n8n, dramatically reducing response times and operational costs.</li>
+          <li>Developed and <strong>monetised data labeling pipelines</strong> as a commercial service — annotation workflows, QA systems, and high-quality ML training datasets.</li>
+          <li>Built <strong>agentic AI workflows</strong> using n8n and Flowise — enabling autonomous multi-step decision-making in production business processes.</li>
+          <li>Integrated <strong>5 mobile payment gateways</strong> (Bkash, Nagad, Upay, Telenor, Robi) for secure, high-volume enterprise transactions.</li>
+          <li>Integrated <strong>Meta (Facebook) APIs</strong> for AI-driven marketing automation and analytics.</li>
+          <li>Led <strong>Roblox game</strong> development in Roblox Studio / Lua — managed cross-functional team from concept to live deployment using Jira.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">LLM Agents</span><span class="tgy tg">Flowise AI</span>
+          <span class="tg">n8n</span><span class="tgy tg">Copilot Studio</span>
+          <span class="tg">Data Labeling</span><span class="tgy tg">ML Datasets</span>
+          <span class="tg">.NET Core</span><span class="tg">Python Flask</span>
+          <span class="tgy tg">Meta APIs</span><span class="tg">Roblox / Lua</span>
+        </div>
+      </div>
+
+      <div class="ec rv">
+        <div class="et"><div class="er">IOT ENGINEER</div><div class="eco">KLA-TENCOR</div></div>
+        <div class="em">APR 2022 – MAR 2023 <span class="lc">📍 Milpitas, California</span></div>
+        <ul class="bl">
+          <li>Integrated <strong>Raspberry Pi devices</strong> and industrial sensors to collect and process real-time manufacturing data for AI analysis pipelines.</li>
+          <li>Developed desktop client apps and backend APIs ensuring seamless IoT-to-enterprise data flow.</li>
+          <li>Implemented <strong>advanced data analysis features</strong> generating actionable real-time insights from sensor data via MSSQL.</li>
+          <li>Designed interactive dashboards enabling stakeholders to visualise and monitor sensor data effectively.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">.NET Core</span><span class="tg">Python</span>
+          <span class="tgy tg">Raspberry Pi</span><span class="tg">IoT Sensors</span>
+          <span class="tgy tg">MSSQL</span><span class="tg">Data Dashboards</span>
+        </div>
+      </div>
+
+      <div class="ec rv">
+        <div class="et"><div class="er">JUNIOR SOFTWARE ENGINEER</div><div class="eco">GENWEB2 LIMITED</div></div>
+        <div class="em">DEC 2020 – DEC 2021 <span class="lc">📍 Dhaka, Bangladesh</span></div>
+        <ul class="bl">
+          <li>Developed front-end UI components and back-end <strong>REST API services</strong> in an agile sprint environment.</li>
+          <li>Deployed code across DEV, ITG, and PROD using <strong>DevOps</strong> tools and CI/CD best practices.</li>
+          <li>Performed database analysis and query optimisation in <strong>MongoDB</strong> for performance and scalability.</li>
+          <li>Designed responsive CSS layouts — improving accessibility and usability across browsers.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">REST APIs</span><span class="tgy tg">MongoDB</span>
+          <span class="tg">DevOps</span><span class="tg">Agile / Scrum</span><span class="tgy tg">CSS / Front-End</span>
+        </div>
+      </div>
+
+      <div class="ec rv">
+        <div class="et"><div class="er">RESEARCH ASSISTANT</div><div class="eco">BUET</div></div>
+        <div class="em">JUL 2018 – JUN 2019 <span class="lc">📍 Dhaka, Bangladesh</span></div>
+        <ul class="bl">
+          <li>Built a Python-based <strong>computer vision model</strong> for a robotic arm using MATLAB, OpenCV, and Raspberry Pi — enabling automated object recognition and manipulation.</li>
+          <li>Designed a <strong>shape-detection vision system</strong> for industrial applications — an early foundation for current ML research.</li>
+          <li>Extending into active research on <strong>time series analysis &amp; forecasting</strong> using transformer-based and statistical models.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">Python</span><span class="tgy tg">OpenCV</span>
+          <span class="tg">MATLAB</span><span class="tgy tg">Raspberry Pi</span>
+          <span class="tg">Computer Vision</span><span class="tgy tg">Time Series Research</span>
+          <span class="tg">Jupyter</span>
+        </div>
+        <a href="https://github.com/Abrar051?tab=repositories" target="_blank" rel="noopener" class="tl2">→ View GitHub Repos</a>
+      </div>
+
+      <div class="ec rv">
+        <div class="et"><div class="er">ENGINEERING TRAINEE</div><div class="eco">SINCOS AUTOMATION</div></div>
+        <div class="em">JUL 2016 – OCT 2016 <span class="lc">📍 Dhaka, Bangladesh</span></div>
+        <ul class="bl">
+          <li>Implemented electromechanical systems — PLC, pneumatic system control, and position-based motor control.</li>
+          <li>Microcontroller-based embedded system design using Raspberry Pi.</li>
+        </ul>
+        <div class="tgs">
+          <span class="tg">PLC</span><span class="tgy tg">Embedded Systems</span>
+          <span class="tg">Robotics</span><span class="tg">Pneumatics</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS / CERTS ═══════════ -->
+<section id="projects">
+  <div class="rv">
+    <div class="ey">// Achievements &amp; Research</div>
+    <div class="st">AI PROJECTS &amp; <span>CERTS</span></div>
+    <div class="dv"></div>
+    <div class="cg">
+      <div class="card"><div class="cbg">RESEARCH</div><div class="ci">📈</div><div class="ct">TIME SERIES ANALYSIS RESEARCH</div><div class="cb">Applying LSTMs, Transformers &amp; ARIMA to temporal data — anomaly detection, trend forecasting, and pattern recognition in industrial and financial datasets.</div></div>
+      <div class="card"><div class="cbg">AI / LLM</div><div class="ci">🧠</div><div class="ct">LLM DEVELOPMENT &amp; DEPLOYMENT</div><div class="cb">RAG pipelines, fine-tuning workflows, prompt engineering frameworks, and agentic LLM systems integrated into enterprise production environments.</div></div>
+      <div class="card"><div class="cbg">COMMERCIAL</div><div class="ci">🏷️</div><div class="ct">DATA LABELING MONETISATION</div><div class="cb">Developed and monetised annotation pipelines — QA systems, labeler management, and high-quality ML training dataset delivery as a commercial service.</div></div>
+      <div class="card"><div class="cbg">AGENTIC AI</div><div class="ci">🤖</div><div class="ct">MULTI-AGENT AI INFRASTRUCTURE</div><div class="cb">Architected autonomous multi-agent systems using Flowise, n8n, and Copilot Studio — enabling self-directed enterprise workflows at scale.</div></div>
+      <div class="card"><div class="cbg">CERT</div><div class="ci">🎓</div><div class="ct">SQL FOR DATA SCIENCE</div><div class="cb">University of California, Davis<br/>Credential ID: XV6471XTPY8S</div></div>
+      <div class="card"><div class="cbg">CERT</div><div class="ci">⚡</div><div class="ct">ADVANCED SQL FOR DATA ENGINEERING</div><div class="cb">Udemy — Credential ID: UC-11b8fa4d-c4d8-49db-b3f7-04c1fe4c469d</div></div>
+      <div class="card"><div class="cbg">CERT</div><div class="ci">🔄</div><div class="ct">SCRUM MASTER CERTIFICATION</div><div class="cb">LearnQuest — Credential ID: R6JY8MMY6LBK</div></div>
+      <div class="card"><div class="cbg">PROJECT</div><div class="ci">🦾</div><div class="ct">ROBOTIC ARM VISION SYSTEM</div><div class="cb">Computer vision model using Python, OpenCV, MATLAB &amp; Raspberry Pi. Automated object recognition for industrial robotics at BUET Research Lab.</div><a href="https://github.com/Abrar051?tab=repositories" target="_blank" rel="noopener" class="tl2" style="margin-top:12px;">→ GitHub Repos</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EDUCATION ═══════════ -->
+<section id="education">
+  <div class="rv">
+    <div class="ey">// Academic</div>
+    <div class="st">EDUCATION &amp; <span>SKILLS</span></div>
+    <div class="dv"></div>
+    <div class="eg">
+      <div class="edc"><div class="edg">M.SC</div><div class="eds">University of the West of England</div><div class="edf">Artificial Intelligence // Bristol, UK</div></div>
+      <div class="edc"><div class="edg">B.SC</div><div class="eds">Bangladesh University of Engineering &amp; Technology</div><div class="edf">Computer Science</div></div>
+      <div class="edc"><div class="edg">H.S.C</div><div class="eds">Notre Dame College</div><div class="edf">Science</div></div>
+    </div>
+
+    <div class="ey" style="margin-bottom:18px;">// Full Tech Arsenal</div>
+    <div class="sw">
+      <span class="ch">🧠 LLM Development</span>
+      <span class="chy ch">📈 Time Series Analysis</span>
+      <span class="ch">🤖 Agentic AI</span>
+      <span class="chy ch">🔀 Hybrid AI</span>
+      <span class="ch">Flowise AI</span>
+      <span class="chy ch">n8n</span>
+      <span class="ch">Copilot Studio</span>
+      <span class="chy ch">Claude Code</span>
+      <span class="ch">RAG Pipelines</span>
+      <span class="chy ch">Prompt Engineering</span>
+      <span class="ch">Jupyter Notebooks</span>
+      <span class="chy ch">Big Data Analysis</span>
+      <span class="ch">Computer Vision / OpenCV</span>
+      <span class="chy ch">MATLAB</span>
+      <span class="ch">☁️ Cloud Computing</span>
+      <span class="chy ch">Docker</span>
+      <span class="ch">Nginx</span>
+      <span class="chy ch">CI/CD Pipelines</span>
+      <span class="ch">Git</span>
+      <span class="chy ch">Python Flask</span>
+      <span class="ch">C# / .NET Core</span>
+      <span class="chy ch">JavaScript</span>
+      <span class="ch">REST APIs</span>
+      <span class="chy ch">PostgreSQL</span>
+      <span class="ch">SQL Server / MSSQL</span>
+      <span class="chy ch">MongoDB</span>
+      <span class="ch">MySQL</span>
+      <span class="chy ch">Power BI</span>
+      <span class="ch">Power Automate</span>
+      <span class="chy ch">Raspberry Pi / IoT</span>
+      <span class="ch">Lua / Roblox</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="rv">
+    <div class="ey">// Get In Touch</div>
+    <div class="st">CONTACT <span>ME</span></div>
+    <div class="dv"></div>
+    <div class="cng">
+      <div>
+        <div class="cc"><div class="cic">📧</div><div><div class="clb">Email</div><div class="cv"><a href="/cdn-cgi/l/email-protection#dfacb7beb7adb6beadeeebeeefefeaee9fb8b2beb6b3f1bcb0b2"><span class="__cf_email__" data-cfemail="7a09121b1208131b084b4e4b4a4a4f4b3a1d171b131654191517">[email&#160;protected]</span></a></div></div></div>
+        <div class="cc"><div class="cic">📱</div><div><div class="clb">Phone</div><div class="cv"><a href="tel:07541735381">07541 735 381</a></div></div></div>
+        <div class="cc"><div class="cic">📍</div><div><div class="clb">Location</div><div class="cv">Bristol, United Kingdom</div></div></div>
+      </div>
+      <div>
+        <div class="cc"><div class="cic">💼</div><div><div class="clb">LinkedIn</div><div class="cv"><a href="https://www.linkedin.com/in/abrar-shahriar-3b47a61ab/" target="_blank" rel="noopener">linkedin.com/in/abrar-shahriar</a></div></div></div>
+        <div class="cc"><div class="cic">🐙</div><div><div class="clb">GitHub</div><div class="cv"><a href="https://github.com/Abrar051" target="_blank" rel="noopener">github.com/Abrar051</a></div></div></div>
+      </div>
+      <div class="ob"><span class="od"></span>OPEN TO NEW OPPORTUNITIES</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>© 2025 ABRAR SHAHRIAR &nbsp;·&nbsp; AI ENGINEER &amp; RESEARCHER &nbsp;·&nbsp; BRISTOL, UK</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+  // Hamburger
+  document.getElementById('ham').addEventListener('click',function(){
+    document.getElementById('nav').classList.toggle('open');
+  });
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open');});
+  });
+
+  // Mark JS as loaded — enables animations without hiding content if JS fails
+  document.documentElement.classList.add('js-ready');
+
+  // Scroll reveal + skill bars
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        e.target.querySelectorAll('.sf').forEach(function(b,i){
+          var w = b.getAttribute('data-w') || '0';
+          setTimeout(function(){b.style.width = w + '%';}, i * 120);
+        });
+      }
+    });
+  },{threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+
+  // Small delay so page paints first, THEN hide+observe
+  setTimeout(function(){
+    document.querySelectorAll('.rv').forEach(function(r){obs.observe(r);});
+  }, 50);
+
+  // Typewriter
+  var term = document.getElementById('term');
+  var msgs = [
+    'LOADING NEURAL NETWORKS...',
+    'DEPLOYING AGENTIC SYSTEMS...',
+    'RUNNING TIME SERIES MODELS...',
+    'FINE-TUNING LANGUAGE MODELS...',
+    'SYSTEM READY. WELCOME.'
+  ];
+  var mi=0, ci=0, del=false;
+  function tw(){
+    var t = msgs[mi];
+    if(!del){
+      term.innerHTML = t.slice(0,ci+1) + '<span class="cur"></span>';
+      ci++;
+      if(ci===t.length){ del=true; setTimeout(tw,1900); return; }
+    } else {
+      term.innerHTML = t.slice(0,ci-1) + '<span class="cur"></span>';
+      ci--;
+      if(ci===0){ del=false; mi=(mi+1)%msgs.length; }
+    }
+    setTimeout(tw, del ? 32 : 62);
+  }
+  setTimeout(tw, 900);
+
+  // Active nav link
+  var secs = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('#nav a');
+  var navObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){
